@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { BarChart3, Clock, FileText, Home, Smile, Users, VideoIcon } from "lucide-react";
 import Link from "next/link";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 
 export const metadata: Metadata = {
@@ -104,13 +105,15 @@ export default function RootLayout({
                 </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset>
+          <SidebarInset className="flex flex-col">
             <div className="flex items-center justify-between p-4 border-b bg-card">
               <SidebarTrigger />
             </div>
-            <div className="p-4 md:p-6">
-                {children}
-            </div>
+            <ScrollArea className="flex-grow">
+                <div className="p-4 md:p-6">
+                    {children}
+                </div>
+            </ScrollArea>
             </SidebarInset>
         </SidebarProvider>
         <Toaster />
