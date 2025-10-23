@@ -6,8 +6,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { addDays, format, differenceInDays } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { Calendar as CalendarIcon, Download, Users } from "lucide-react";
 import { DateRange } from "react-day-picker";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
 
 import { cn } from "@/lib/utils";
 import { videoData, generateAnalyticsData } from "@/lib/data";
@@ -39,7 +41,6 @@ import DemographicsChart from "@/components/demographics-chart";
 import SentimentChart from "@/components/sentiment-chart";
 import EngagementTrendChart from "@/components/engagement-trend-chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Users } from "lucide-react";
 
 const reportSchema = z.object({
   productId: z.string().min(1, "Please select a product."),
@@ -56,6 +57,10 @@ type AnalyticsData = ReturnType<typeof generateAnalyticsData>[keyof ReturnType<t
 export default function ReportsPage() {
   const [reportData, setReportData] = React.useState<AnalyticsData | null>(null);
   const [productName, setProductName] = React.useState<string>("");
+  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+    from: addDays(new Date(), -7),
+    to: new Date(),
+  });
 
   const form = useForm<ReportFormValues>({
     resolver: zodResolver(reportSchema),
@@ -71,6 +76,7 @@ export default function ReportsPage() {
   function onSubmit(data: ReportFormValues) {
     const product = videoData.find(v => v.id === data.productId);
     setProductName(product?.productName || "");
+    setDateRange(data.dateRange);
     const days = differenceInDays(data.dateRange.to, data.dateRange.from) + 1;
     // In a real app, you'd fetch this data from your backend based on the product and date range
     // For this prototype, we'll just generate a new set of random data.
@@ -78,6 +84,87 @@ export default function ReportsPage() {
   }
 
   const totalAudience = reportData?.audienceBreakdown.reduce((acc, curr) => acc + curr.count, 0) || 0;
+  const totalDemographics = reportData?.demographics.reduce((acc, curr) => acc + curr.count, 0) || 0;
+
+  const downloadPdf = () => {
+    if (!reportData || !dateRange?.from || !dateRange?.to) return;
+    const doc = new jsPDF();
+    const pageHeight = doc.internal.pageSize.height;
+    let y = 15;
+
+    doc.setFontSize(18);
+    doc.setFont(undefined, 'bold');
+    doc.text(`Report for: ${productName}`, 14, y);
+    y += 8;
+
+    doc.setFontSize(11);
+    doc.setFont(undefined, 'normal');
+    doc.text(`Date Range: ${format(dateRange.from, "LLL dd, y")} - ${format(dateRange.to, "LLL dd, y")}`, 14, y);
+    y += 10;
+    
+    // Audience Details Table
+    doc.setFontSize(14);
+    doc.setFont(undefined, 'bold');
+    doc.text("Audience Details", 14, y);
+    y += 6;
+    (doc as any).autoTable({
+      startY: y,
+      head: [['Age Group', 'Gender', 'Viewer Count']],
+      body: reportData.audienceBreakdown.map(row => [row.ageGroup, row.gender, row.count]),
+      foot: [['Total Viewers', '', totalAudience]],
+      showFoot: 'lastPage',
+      theme: 'grid',
+      headStyles: { fillColor: [41, 128, 185] },
+    });
+    y = (doc as any).lastAutoTable.finalY + 15;
+
+
+    // Dwell Time Table
+    if (y > pageHeight - 40) { y = 15; doc.addPage(); }
+    doc.setFontSize(14);
+    doc.setFont(undefined, 'bold');
+    doc.text("Dwell Time by Demographic (s)", 14, y);
+    y += 6;
+    (doc as any).autoTable({
+        startY: y,
+        head: [['Age Group', 'Male (s)', 'Female (s)']],
+        body: reportData.dwellTime.map(d => [d.age, d.Male, d.Female]),
+        theme: 'grid',
+        headStyles: { fillColor: [41, 128, 185] },
+    });
+    y = (doc as any).lastAutoTable.finalY + 15;
+
+    // Audience Demographics Table
+    if (y > pageHeight - 40) { y = 15; doc.addPage(); }
+    doc.setFontSize(14);
+    doc.setFont(undefined, 'bold');
+    doc.text("Audience Demographics", 14, y);
+    y += 6;
+    (doc as any).autoTable({
+        startY: y,
+        head: [['Gender', 'Count', 'Percentage']],
+        body: reportData.demographics.map(d => [d.gender, d.count, `${((d.count / totalDemographics) * 100).toFixed(2)}%`]),
+        theme: 'grid',
+        headStyles: { fillColor: [41, 128, 185] },
+    });
+    y = (doc as any).lastAutoTable.finalY + 15;
+
+    // Audience Sentiment Table
+    if (y > pageHeight - 40) { y = 15; doc.addPage(); }
+    doc.setFontSize(14);
+    doc.setFont(undefined, 'bold');
+    doc.text("Audience Sentiment", 14, y);
+    y += 6;
+    (doc as any).autoTable({
+        startY: y,
+        head: [['Sentiment', 'Value (%)']],
+        body: reportData.sentiment.map(s => [s.name, s.value]),
+        theme: 'grid',
+        headStyles: { fillColor: [41, 128, 185] },
+    });
+
+    doc.save(`report-${productName.toLowerCase().replace(/ /g, '_')}.pdf`);
+  };
 
   return (
     <div className="space-y-6">
@@ -167,7 +254,13 @@ export default function ReportsPage() {
 
       {reportData && (
         <div className="space-y-6 pt-6">
-            <h2 className="text-2xl font-bold font-headline text-primary">Report for: {productName}</h2>
+            <div className="flex items-center justify-between">
+                 <h2 className="text-2xl font-bold font-headline text-primary">Report for: {productName}</h2>
+                 <Button onClick={downloadPdf} variant="outline">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Report
+                 </Button>
+            </div>
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center"><Users className="mr-2"/>Audience Details</CardTitle>
@@ -240,3 +333,5 @@ export default function ReportsPage() {
     </div>
   );
 }
+
+    
