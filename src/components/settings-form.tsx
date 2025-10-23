@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -41,7 +42,8 @@ const videoSchema = z.object({
 const settingsSchema = z.object({
   videos: z.array(videoSchema),
   signageId: z.string().optional(),
-  apiKey: z.string().optional(),
+  cameraUsername: z.string().optional(),
+  cameraPassword: z.string().optional(),
   serverIp: z.string().min(1, "Server IP is required"),
   serverPort: z.string().min(1, "Server port is required"),
 });
@@ -60,7 +62,8 @@ export default function SettingsForm() {
     defaultValues: {
       videos: videos,
       signageId: "SIGNAGE-001",
-      apiKey: "xyz-abc-123-789",
+      cameraUsername: "admin",
+      cameraPassword: "password",
       serverIp: "192.168.1.100",
       serverPort: "8080",
     },
@@ -235,6 +238,34 @@ export default function SettingsForm() {
                 </FormItem>
               )}
             />
+             <div className="grid grid-cols-2 gap-4">
+               <FormField
+                control={form.control}
+                name="cameraUsername"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Camera Username</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. admin" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="cameraPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Camera Password</FormLabel>
+                    <FormControl>
+                      <Input type="password" placeholder="Enter camera password" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -263,22 +294,6 @@ export default function SettingsForm() {
                 )}
               />
             </div>
-            <FormField
-              control={form.control}
-              name="apiKey"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>API Key</FormLabel>
-                  <FormControl>
-                    <Input type="password" placeholder="Enter API key for your backend" {...field} />
-                  </FormControl>
-                   <FormDescription>
-                    API key to authenticate with your server.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </CardContent>
         </Card>
 
