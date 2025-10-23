@@ -83,6 +83,24 @@ export const defaultVideo = {
   target: { ageGroup: "Any", gender: "Any" },
 };
 
+const generateEngagementData = () => {
+    const data = [];
+    const now = new Date();
+    now.setMinutes(0, 0, 0);
+
+    for (let i = 60; i >= 0; i -= 5) {
+        const time = new Date(now.getTime() - i * 60 * 1000);
+        data.push({
+            time: `${time.getHours()}:${String(time.getMinutes()).padStart(2, '0')}`,
+            "18-24": Math.floor(Math.random() * 20) + 10,
+            "25-34": Math.floor(Math.random() * 30) + 15,
+            "35-54": Math.floor(Math.random() * 25) + 20,
+            "55+": Math.floor(Math.random() * 15) + 5,
+        });
+    }
+    return data;
+}
+
 export const analyticsData = {
   "Mall of Metaphor": {
     dwellTime: [
@@ -99,7 +117,8 @@ export const analyticsData = {
         { name: 'Positive', value: 75, fill: 'hsl(var(--chart-2))' },
         { name: 'Neutral', value: 15, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
-    ]
+    ],
+    engagementTrend: generateEngagementData(),
   },
   "Downtown Data District": {
     dwellTime: [
@@ -116,7 +135,8 @@ export const analyticsData = {
         { name: 'Positive', value: 65, fill: 'hsl(var(--chart-2))' },
         { name: 'Neutral', value: 25, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
-    ]
+    ],
+    engagementTrend: generateEngagementData(),
   },
   "Airport A/B Testing": {
     dwellTime: [
@@ -133,6 +153,7 @@ export const analyticsData = {
         { name: 'Positive', value: 55, fill: 'hsl(var(--chart-2))' },
         { name: 'Neutral', value: 20, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 25, fill: 'hsl(var(--chart-1))' },
-    ]
+    ],
+    engagementTrend: generateEngagementData(),
   },
 };
