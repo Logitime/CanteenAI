@@ -95,6 +95,11 @@ export const analyticsData = {
       { gender: "Male", count: 45, fill: "var(--color-male)" },
       { gender: "Female", count: 55, fill: "var(--color-female)" },
     ],
+    sentiment: [
+        { name: 'Positive', value: 75, fill: 'hsl(var(--chart-2))' },
+        { name: 'Neutral', value: 15, fill: 'hsl(var(--chart-5))' },
+        { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
+    ]
   },
   "Downtown Data District": {
     dwellTime: [
@@ -107,6 +112,11 @@ export const analyticsData = {
       { gender: "Male", count: 52, fill: "var(--color-male)" },
       { gender: "Female", count: 48, fill: "var(--color-female)" },
     ],
+    sentiment: [
+        { name: 'Positive', value: 65, fill: 'hsl(var(--chart-2))' },
+        { name: 'Neutral', value: 25, fill: 'hsl(var(--chart-5))' },
+        { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
+    ]
   },
   "Airport A/B Testing": {
     dwellTime: [
@@ -119,5 +129,10 @@ export const analyticsData = {
       { gender: "Male", count: 48, fill: "var(--color-male)" },
       { gender: "Female", count: 52, fill: "var(--color-female)" },
     ],
+    sentiment: [
+        { name: 'Positive', value: 55, fill: 'hsl(var(--chart-2))' },
+        { name: 'Neutral', value: 20, fill: 'hsl(var(--chart-5))' },
+        { name: 'Negative', value: 25, fill: 'hsl(var(--chart-1))' },
+    ]
   },
 };

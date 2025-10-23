@@ -23,7 +23,7 @@ import VideoPlayer from "./video-player";
 import DemographicsSimulator from "./demographics-simulator";
 import DwellTimeChart from "./dwell-time-chart";
 import DemographicsChart from "./demographics-chart";
-import SentimentAnalyzer from "./sentiment-analyzer";
+import SentimentChart from "./sentiment-chart";
 import { Button } from "./ui/button";
 import Link from "next/link";
 
@@ -138,12 +138,13 @@ export default function DashboardClient() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline">
-                    Sentiment Analysis
+                    Audience Sentiment
                 </CardTitle>
                 <Smile className="w-5 h-5 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <SentimentAnalyzer />
+                <p className="text-sm text-muted-foreground mb-4">Sentiment distribution for the current location.</p>
+                <SentimentChart data={currentAnalytics.sentiment} />
             </CardContent>
           </Card>
         </div>
