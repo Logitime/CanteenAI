@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
   Cell,
+  Layer,
 } from "recharts";
 import {
   ChartContainer,
@@ -65,20 +66,28 @@ const chartConfig = {
   },
 };
 
-const CustomTick = ({ x, y, payload }: any) => {
-  const sentiment = payload.value;
-  const config = chartConfig[sentiment as keyof typeof chartConfig];
-  const Icon = config?.icon;
-  const color = config?.color;
+const IconRenderer = (props: any) => {
+  const { data } = props;
+  return (
+    <Layer>
+      {data.map((entry: any, index: number) => {
+        const sentiment = entry.name;
+        const config = chartConfig[sentiment as keyof typeof chartConfig];
+        const Icon = config?.icon;
+        const color = config?.color;
+        const y = entry.y + entry.height / 2 - 12; // Center the icon vertically
 
-  if (Icon) {
-    return (
-      <g transform={`translate(${x},${y - 12})`}>
-        <Icon className="w-6 h-6" style={{ color }} />
-      </g>
-    );
-  }
-  return null;
+        if (Icon) {
+          return (
+            <g key={`icon-${index}`}>
+              <Icon x={10} y={y} className="w-6 h-6" style={{ color }} />
+            </g>
+          );
+        }
+        return null;
+      })}
+    </Layer>
+  );
 };
 
 
@@ -93,8 +102,7 @@ export default function SentimentChart({ data }: SentimentChartProps) {
             type="category"
             tickLine={false}
             axisLine={false}
-            tick={<CustomTick />}
-            tickMargin={10}
+            tick={false}
             width={40}
           />
           <XAxis dataKey="value" type="number" hide />
@@ -106,6 +114,7 @@ export default function SentimentChart({ data }: SentimentChartProps) {
             {data.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={entry.fill} />
             ))}
+            <IconRenderer data={data} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
