@@ -41,7 +41,7 @@ export default function EngagementTrendChart({ data }: EngagementTrendChartProps
   }
 
   return (
-    <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
+    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
       <ResponsiveContainer>
         <LineChart data={data} accessibilityLayer>
           <XAxis

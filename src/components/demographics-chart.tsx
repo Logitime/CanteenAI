@@ -32,11 +32,11 @@ export default function DemographicsChart({ data }: DemographicsChartProps) {
   }, [data])
 
   return (
-    <div className="w-full aspect-square">
+    <div className="w-full h-64">
         <ChartContainer
         id={id}
         config={chartConfig}
-        className="mx-auto aspect-square w-full"
+        className="mx-auto w-full h-full"
         >
         <PieChart>
             <ChartTooltip
