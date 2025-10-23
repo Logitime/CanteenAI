@@ -27,6 +27,7 @@ export type VideoContent = {
   productName: string;
   productDescription: string;
   videoUrl: string;
+  location: string;
   target: {
     ageGroup: string;
     gender: "Male" | "Female" | "Any";
@@ -40,6 +41,7 @@ export const videoData: VideoContent[] = [
     productDescription: "Experience the next leap in footwear technology.",
     videoUrl:
       "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+    location: "Mall of Metaphor",
     target: { ageGroup: "18-24", gender: "Any" },
   },
   {
@@ -48,6 +50,7 @@ export const videoData: VideoContent[] = [
     productDescription: "Timeless design meets future-proof features.",
     videoUrl:
       "https://test-videos.co.uk/vids/elephantsdream/mp4/h264/360/Elephants_Dream_360_10s_2MB.mp4",
+    location: "Mall of Metaphor",
     target: { ageGroup: "25-34", gender: "Male" },
   },
   {
@@ -56,6 +59,7 @@ export const videoData: VideoContent[] = [
     productDescription: "Radiate confidence with our organic skincare line.",
     videoUrl:
       "https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_2MB.mp4",
+    location: "Downtown Data District",
     target: { ageGroup: "25-34", gender: "Female" },
   },
   {
@@ -64,6 +68,7 @@ export const videoData: VideoContent[] = [
     productDescription: "Your smart home, simplified and secured.",
     videoUrl:
       "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+    location: "Downtown Data District",
     target: { ageGroup: "35-54", gender: "Any" },
   },
   {
@@ -72,6 +77,7 @@ export const videoData: VideoContent[] = [
     productDescription: "Durable, lightweight, and ready for any adventure.",
     videoUrl:
       "https://test-videos.co.uk/vids/elephantsdream/mp4/h264/360/Elephants_Dream_360_10s_2MB.mp4",
+    location: "Airport A/B Testing",
     target: { ageGroup: "55+", gender: "Any" },
   },
 ];
@@ -82,6 +88,7 @@ export const defaultVideo = {
   productDescription: "Discover amazing products and offers.",
   videoUrl:
     "https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_2MB.mp4",
+  location: "Any",
   target: { ageGroup: "Any", gender: "Any" },
 };
 

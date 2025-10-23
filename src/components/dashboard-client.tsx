@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -52,15 +53,17 @@ export default function DashboardClient() {
   }, [selectedLocation, analyticsData]);
 
   React.useEffect(() => {
+    const locationVideos = videoData.filter(v => v.location === selectedLocation);
+
     if (currentAudience) {
       const bestMatch =
-        videoData.find(
+        locationVideos.find(
           (v) =>
             v.target.ageGroup === currentAudience.ageGroup &&
             (v.target.gender === currentAudience.gender ||
               v.target.gender === "Any")
         ) ||
-        videoData.find(
+        locationVideos.find(
           (v) =>
             v.target.ageGroup === currentAudience.ageGroup &&
             v.target.gender === "Any"
@@ -68,9 +71,10 @@ export default function DashboardClient() {
         defaultVideo;
       setCurrentVideo(bestMatch);
     } else {
-      setCurrentVideo(defaultVideo);
+        const defaultForLocation = locationVideos.find(v => v.target.ageGroup === 'Any' && v.target.gender === 'Any') || defaultVideo;
+        setCurrentVideo(defaultForLocation);
     }
-  }, [currentAudience]);
+  }, [currentAudience, selectedLocation]);
 
   if (!currentAnalytics) {
     return <div className="p-4">Loading analytics...</div>;

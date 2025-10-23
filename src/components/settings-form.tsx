@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { videoData, audiences } from "@/lib/data";
+import { videoData, audiences, locations } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -33,6 +33,7 @@ const videoSchema = z.object({
   productName: z.string().min(1, "Product name is required"),
   productDescription: z.string().min(1, "Description is required"),
   videoUrl: z.string().url("Must be a valid URL"),
+  location: z.string().min(1, "Location is required"),
   target: z.object({
     ageGroup: z.string().min(1, "Age group is required"),
     gender: z.enum(["Male", "Female", "Any"]),
@@ -77,7 +78,7 @@ export default function SettingsForm() {
   function onSubmit(data: SettingsFormValues) {
     // In a real app, you'd post this to your server
     console.log("Form data submitted:", data);
-    setVideos(data.videos); // Optimistically update state
+    setVideos(data.videos as any); // Optimistically update state
     toast({
       title: "Settings Saved!",
       description: "Your video and connection settings have been updated.",
@@ -138,6 +139,28 @@ export default function SettingsForm() {
                       )}
                     />
                   </div>
+                   <FormField
+                    control={form.control}
+                    name={`videos.${index}.location`}
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Location</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select a location" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {locations.map(loc => (
+                              <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <FormField
                     control={form.control}
                     name={`videos.${index}.target.ageGroup`}
@@ -203,6 +226,7 @@ export default function SettingsForm() {
                   productName: "",
                   productDescription: "",
                   videoUrl: "",
+                  location: locations[0],
                   target: { ageGroup: "18-24", gender: "Any" },
                 })
               }
