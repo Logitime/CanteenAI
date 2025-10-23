@@ -1,3 +1,4 @@
+
 "use client";
 
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
@@ -41,7 +42,7 @@ export default function EngagementTrendChart({ data }: EngagementTrendChartProps
   }
 
   return (
-    <ChartContainer config={chartConfig} className="w-full h-56">
+    <ChartContainer config={chartConfig} className="w-full h-full min-h-[200px]">
       <ResponsiveContainer>
         <LineChart data={data} accessibilityLayer>
           <XAxis

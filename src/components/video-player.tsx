@@ -1,17 +1,20 @@
+
 "use client";
 
 import type { Audience, VideoContent } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Film, Tag, UserCheck, Info } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface VideoPlayerProps {
   video: VideoContent;
   audience: Audience | null;
+  className?: string;
 }
 
-export default function VideoPlayer({ video, audience }: VideoPlayerProps) {
+export default function VideoPlayer({ video, audience, className }: VideoPlayerProps) {
   return (
-    <Card className="overflow-hidden">
+    <Card className={cn("overflow-hidden flex flex-col", className)}>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="font-headline flex items-center">
             <Film className="mr-2" /> Now Playing
@@ -23,7 +26,7 @@ export default function VideoPlayer({ video, audience }: VideoPlayerProps) {
             </div>
         )}
       </CardHeader>
-      <CardContent className="p-0 md:p-6 md:pt-0 grid grid-cols-1 md:grid-cols-5 gap-4">
+      <CardContent className="p-0 md:p-6 md:pt-0 grid grid-cols-1 md:grid-cols-5 gap-4 flex-grow">
         <div className="md:col-span-3 aspect-video bg-secondary rounded-b-lg md:rounded-lg overflow-hidden flex items-center justify-center">
           <video
             key={video.videoUrl}

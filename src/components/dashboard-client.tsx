@@ -111,20 +111,22 @@ export default function DashboardClient() {
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 flex flex-col gap-6">
-          <VideoPlayer video={currentVideo} audience={currentAudience} />
+        <div className="lg:col-span-1 flex flex-col">
+          <VideoPlayer video={currentVideo} audience={currentAudience} className="flex-grow" />
         </div>
-        <div className="lg:col-span-2 flex flex-col gap-6">
-          <Card>
+        <div className="lg:col-span-2 flex flex-col">
+          <Card className="flex-grow flex flex-col">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline">
                     Engagement Trend
                 </CardTitle>
                 <LineChart className="w-5 h-5 text-muted-foreground" />
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-grow flex flex-col">
                 <p className="text-sm text-muted-foreground mb-4">Audience count by age group over the last 24 hours.</p>
-                <EngagementTrendChart data={currentAnalytics.engagementTrend} />
+                <div className="flex-grow">
+                    <EngagementTrendChart data={currentAnalytics.engagementTrend} />
+                </div>
             </CardContent>
           </Card>
         </div>
