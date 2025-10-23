@@ -42,6 +42,8 @@ const settingsSchema = z.object({
   videos: z.array(videoSchema),
   signageId: z.string().optional(),
   apiKey: z.string().optional(),
+  serverIp: z.string().min(1, "Server IP is required"),
+  serverPort: z.string().min(1, "Server port is required"),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -59,6 +61,8 @@ export default function SettingsForm() {
       videos: videos,
       signageId: "SIGNAGE-001",
       apiKey: "xyz-abc-123-789",
+      serverIp: "192.168.1.100",
+      serverPort: "8080",
     },
   });
 
@@ -231,6 +235,34 @@ export default function SettingsForm() {
                 </FormItem>
               )}
             />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="serverIp"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Server IP Address</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. 192.168.1.100" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="serverPort"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Server Port</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. 8080" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
               control={form.control}
               name="apiKey"
