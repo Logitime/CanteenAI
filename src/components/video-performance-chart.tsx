@@ -28,7 +28,7 @@ const chartConfig = {
 
 export default function VideoPerformanceChart({ data }: VideoPerformanceChartProps) {
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+    <ChartContainer config={chartConfig} className="w-full h-56">
       <ResponsiveContainer>
         <BarChart data={data} accessibilityLayer>
           <XAxis
