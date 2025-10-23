@@ -14,11 +14,38 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { Smile, Meh, Frown } from "lucide-react";
 
 interface SentimentChartProps {
   data: any[];
 }
+
+const PositiveIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} viewBox="0 0 24 24" fill="currentColor" >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M8 14s1.5 2 4 2 4-2 4-2" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="9" cy="10" r="1" fill="#000" />
+        <circle cx="15" cy="10" r="1" fill="#000" />
+    </svg>
+);
+
+const NeutralIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="8" y1="14" x2="16" y2="14" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="9" cy="10" r="1" fill="#000" />
+        <circle cx="15" cy="10" r="1" fill="#000" />
+    </svg>
+);
+
+const NegativeIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} viewBox="0 0 24 24" fill="currentColor">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M8 15s1.5-2 4-2 4 2 4 2" fill="none" stroke="#000" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="9" cy="10" r="1" fill="#000" />
+        <circle cx="15" cy="10" r="1" fill="#000" />
+    </svg>
+);
+
 
 const chartConfig = {
   value: {
@@ -26,15 +53,15 @@ const chartConfig = {
   },
   Positive: {
     color: "hsl(var(--chart-2))",
-    icon: Smile,
+    icon: PositiveIcon,
   },
   Neutral: {
     color: "hsl(var(--chart-5))",
-    icon: Meh,
+    icon: NeutralIcon,
   },
   Negative: {
     color: "hsl(var(--chart-1))",
-    icon: Frown,
+    icon: NegativeIcon,
   },
 };
 
@@ -46,8 +73,8 @@ const CustomTick = ({ y, payload }: any) => {
 
   if (Icon) {
     return (
-      <g transform={`translate(-30,${y - 10})`}>
-        <Icon className="w-5 h-5" style={{ fill: color, color }} />
+      <g transform={`translate(-30,${y - 12})`}>
+        <Icon className="w-6 h-6" style={{ color }} />
       </g>
     );
   }
