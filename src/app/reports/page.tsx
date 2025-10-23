@@ -5,7 +5,7 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { addDays, format } from "date-fns";
+import { addDays, format, differenceInDays } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { DateRange } from "react-day-picker";
 
@@ -71,9 +71,10 @@ export default function ReportsPage() {
   function onSubmit(data: ReportFormValues) {
     const product = videoData.find(v => v.id === data.productId);
     setProductName(product?.productName || "");
+    const days = differenceInDays(data.dateRange.to, data.dateRange.from) + 1;
     // In a real app, you'd fetch this data from your backend based on the product and date range
     // For this prototype, we'll just generate a new set of random data.
-    setReportData(generateAnalyticsData()["Mall of Metaphor"]);
+    setReportData(generateAnalyticsData(days)["Mall of Metaphor"]);
   }
 
   const totalAudience = reportData?.audienceBreakdown.reduce((acc, curr) => acc + curr.count, 0) || 0;
@@ -200,6 +201,14 @@ export default function ReportsPage() {
             </Card>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                 <Card className="lg:col-span-2">
+                    <CardHeader>
+                        <CardTitle>Engagement Trend</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <EngagementTrendChart data={reportData.engagementTrend} />
+                    </CardContent>
+                </Card>
                 <Card>
                     <CardHeader>
                         <CardTitle>Dwell Time by Demographic</CardTitle>
@@ -224,14 +233,7 @@ export default function ReportsPage() {
                         <SentimentChart data={reportData.sentiment} />
                     </CardContent>
                 </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Engagement Trend</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <EngagementTrendChart data={reportData.engagementTrend} />
-                    </CardContent>
-                </Card>
+               
             </div>
         </div>
       )}

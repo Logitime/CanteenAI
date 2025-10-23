@@ -2,6 +2,7 @@
 
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart";
+import { format } from 'date-fns';
 
 interface EngagementTrendChartProps {
   data: any[];
@@ -27,6 +28,18 @@ const chartConfig = {
 };
 
 export default function EngagementTrendChart({ data }: EngagementTrendChartProps) {
+  const customTooltipFormatter = (value: any, name: any, props: any) => {
+    return [value, name];
+  };
+
+  const customTooltipLabelFormatter = (label: any, payload: any) => {
+     if (payload && payload.length > 0 && payload[0].payload.time) {
+        // The label is the timestamp
+        return format(new Date(label), 'MMM d, h:mm a');
+    }
+    return label;
+  }
+
   return (
     <ChartContainer config={chartConfig} className="min-h-[250px] w-full">
       <ResponsiveContainer>
@@ -36,7 +49,8 @@ export default function EngagementTrendChart({ data }: EngagementTrendChartProps
             tickLine={false}
             axisLine={false}
             tickMargin={10}
-            tickFormatter={(value) => value}
+            tickFormatter={(value) => format(new Date(value), 'h:mm a')}
+            minTickGap={40}
           />
           <YAxis
             tickLine={false}
@@ -46,7 +60,11 @@ export default function EngagementTrendChart({ data }: EngagementTrendChartProps
            />
           <ChartTooltip
             cursor={true}
-            content={<ChartTooltipContent indicator="dot" />}
+            content={<ChartTooltipContent 
+                indicator="dot" 
+                formatter={customTooltipFormatter}
+                labelFormatter={customTooltipLabelFormatter}
+            />}
           />
           <ChartLegend content={<ChartLegendContent />} />
           <Line dataKey="18-24" type="monotone" stroke={chartConfig["18-24"].color} strokeWidth={2} dot={false} />

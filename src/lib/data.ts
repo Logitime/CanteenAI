@@ -1,3 +1,4 @@
+import { subDays, addMinutes } from 'date-fns';
 
 export const locations = [
   "Mall of Metaphor",
@@ -84,19 +85,36 @@ export const defaultVideo = {
   target: { ageGroup: "Any", gender: "Any" },
 };
 
-const generateEngagementData = () => {
+const generateEngagementData = (days = 1) => {
     const data = [];
     const now = new Date();
-    now.setMinutes(0, 0, 0);
+    const startTime = subDays(now, days -1);
+    startTime.setHours(8, 0, 0, 0); // Start at 8 AM
 
-    for (let i = 60; i >= 0; i -= 5) {
-        const time = new Date(now.getTime() - i * 60 * 1000);
+    const totalIntervals = days * 12 * 12; // 12 hours * 12 intervals/hour (every 5 mins)
+
+    for (let i = 0; i < totalIntervals; i++) {
+        const time = addMinutes(startTime, i * 5);
+        if (time.getHours() >= 20) continue; // Stop at 8 PM
+
+        // Simulate daily and hourly patterns
+        const hour = time.getHours();
+        const dayOfWeek = time.getDay();
+
+        let baseTraffic = 10;
+        // Peak hours around lunch and evening
+        if (hour >= 12 && hour <= 14) baseTraffic = 25;
+        if (hour >= 17 && hour <= 19) baseTraffic = 30;
+        // Weekend has more traffic
+        if (dayOfWeek === 0 || dayOfWeek === 6) baseTraffic *= 1.5;
+
+
         data.push({
-            time: `${time.getHours()}:${String(time.getMinutes()).padStart(2, '0')}`,
-            "18-24": Math.floor(Math.random() * 20) + 10,
-            "25-34": Math.floor(Math.random() * 30) + 15,
-            "35-54": Math.floor(Math.random() * 25) + 20,
-            "55+": Math.floor(Math.random() * 15) + 5,
+            time: time.toISOString(),
+            "18-24": Math.floor(Math.random() * (baseTraffic * 0.8)) + (baseTraffic * 0.5),
+            "25-34": Math.floor(Math.random() * baseTraffic) + baseTraffic,
+            "35-54": Math.floor(Math.random() * (baseTraffic * 0.9)) + (baseTraffic*0.8),
+            "55+": Math.floor(Math.random() * (baseTraffic * 0.6)) + (baseTraffic*0.3),
         });
     }
     return data;
@@ -129,7 +147,7 @@ const generateAudienceBreakdown = () => {
 }
 
 
-export const generateAnalyticsData = () => ({
+export const generateAnalyticsData = (days: number = 1) => ({
   "Mall of Metaphor": {
     dwellTime: [
       { age: "18-24", Male: 35, Female: 42 },
@@ -146,7 +164,7 @@ export const generateAnalyticsData = () => ({
         { name: 'Neutral', value: 15, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
     ],
-    engagementTrend: generateEngagementData(),
+    engagementTrend: generateEngagementData(days),
     videoPerformance: generateVideoPerformanceData(),
     audienceBreakdown: generateAudienceBreakdown(),
   },
@@ -166,7 +184,7 @@ export const generateAnalyticsData = () => ({
         { name: 'Neutral', value: 25, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
     ],
-    engagementTrend: generateEngagementData(),
+    engagementTrend: generateEngagementData(days),
     videoPerformance: generateVideoPerformanceData(),
     audienceBreakdown: generateAudienceBreakdown(),
   },
@@ -186,7 +204,7 @@ export const generateAnalyticsData = () => ({
         { name: 'Neutral', value: 20, fill: 'hsl(var(--chart-5))' },
         { name: 'Negative', value: 25, fill: 'hsl(var(--chart-1))' },
     ],
-    engagementTrend: generateEngagementData(),
+    engagementTrend: generateEngagementData(days),
     videoPerformance: generateVideoPerformanceData(),
     audienceBreakdown: generateAudienceBreakdown(),
   },

@@ -121,7 +121,7 @@ export default function DashboardClient() {
                 <LineChart className="w-5 h-5 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">Audience count by age group over the last hour.</p>
+                <p className="text-sm text-muted-foreground mb-4">Audience count by age group over the last 24 hours.</p>
                 <EngagementTrendChart data={currentAnalytics.engagementTrend} />
             </CardContent>
           </Card>
