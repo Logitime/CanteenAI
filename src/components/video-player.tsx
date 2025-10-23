@@ -26,8 +26,8 @@ export default function VideoPlayer({ video, audience, className }: VideoPlayerP
             </div>
         )}
       </CardHeader>
-      <CardContent className="p-0 md:p-6 md:pt-0 grid grid-cols-1 md:grid-cols-5 gap-4 flex-grow">
-        <div className="md:col-span-3 aspect-video bg-secondary rounded-b-lg md:rounded-lg overflow-hidden flex items-center justify-center">
+      <CardContent className="p-0 md:p-6 md:pt-0 grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow">
+        <div className="aspect-video bg-secondary rounded-b-lg md:rounded-lg overflow-hidden flex items-center justify-center">
           <video
             key={video.videoUrl}
             className="w-full h-full object-cover"
@@ -40,7 +40,7 @@ export default function VideoPlayer({ video, audience, className }: VideoPlayerP
             Your browser does not support the video tag.
           </video>
         </div>
-        <div className="md:col-span-2 p-6 md:p-0 flex flex-col justify-center">
+        <div className="p-6 md:p-0 flex flex-col justify-center">
             <div className="flex items-center text-lg font-semibold font-headline mb-1 text-primary">
                 <Tag className="mr-2 h-5 w-5"/>
                 {video.productName}
