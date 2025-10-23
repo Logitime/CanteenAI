@@ -73,7 +73,7 @@ const CustomTick = ({ x, y, payload }: any) => {
 
   if (Icon) {
     return (
-      <g transform={`translate(${x - 28},${y - 12})`}>
+      <g transform={`translate(${x},${y - 12})`}>
         <Icon className="w-6 h-6" style={{ color }} />
       </g>
     );
@@ -86,7 +86,7 @@ export default function SentimentChart({ data }: SentimentChartProps) {
   return (
     <ChartContainer config={chartConfig} className="w-full h-56">
       <ResponsiveContainer>
-        <BarChart data={data} accessibilityLayer layout="vertical" margin={{ left: 30 }}>
+        <BarChart data={data} accessibilityLayer layout="vertical" margin={{ left: 10 }}>
           <CartesianGrid horizontal={false} />
           <YAxis
             dataKey="name"
