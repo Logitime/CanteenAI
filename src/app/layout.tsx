@@ -36,6 +36,7 @@ export default function RootLayout({
         className={cn(
           "font-body antialiased min-h-screen bg-background text-foreground"
         )}
+        suppressHydrationWarning={true}
       >
         <SidebarProvider>
           <Sidebar>
