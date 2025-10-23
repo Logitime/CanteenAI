@@ -112,6 +112,22 @@ const generateVideoPerformanceData = () => {
     }));
 }
 
+const generateAudienceBreakdown = () => {
+    const ageGroups = ["18-24", "25-34", "35-54", "55+"];
+    const genders = ["Male", "Female"];
+    const breakdown = [];
+    for (const ageGroup of ageGroups) {
+        for (const gender of genders) {
+            breakdown.push({
+                ageGroup,
+                gender,
+                count: Math.floor(Math.random() * 50) + 10
+            });
+        }
+    }
+    return breakdown;
+}
+
 
 export const generateAnalyticsData = () => ({
   "Mall of Metaphor": {
@@ -132,6 +148,7 @@ export const generateAnalyticsData = () => ({
     ],
     engagementTrend: generateEngagementData(),
     videoPerformance: generateVideoPerformanceData(),
+    audienceBreakdown: generateAudienceBreakdown(),
   },
   "Downtown Data District": {
     dwellTime: [
@@ -151,6 +168,7 @@ export const generateAnalyticsData = () => ({
     ],
     engagementTrend: generateEngagementData(),
     videoPerformance: generateVideoPerformanceData(),
+    audienceBreakdown: generateAudienceBreakdown(),
   },
   "Airport A/B Testing": {
     dwellTime: [
@@ -170,5 +188,6 @@ export const generateAnalyticsData = () => ({
     ],
     engagementTrend: generateEngagementData(),
     videoPerformance: generateVideoPerformanceData(),
+    audienceBreakdown: generateAudienceBreakdown(),
   },
 });

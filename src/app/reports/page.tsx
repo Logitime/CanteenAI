@@ -38,6 +38,8 @@ import DwellTimeChart from "@/components/dwell-time-chart";
 import DemographicsChart from "@/components/demographics-chart";
 import SentimentChart from "@/components/sentiment-chart";
 import EngagementTrendChart from "@/components/engagement-trend-chart";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Users } from "lucide-react";
 
 const reportSchema = z.object({
   productId: z.string().min(1, "Please select a product."),
@@ -73,6 +75,8 @@ export default function ReportsPage() {
     // For this prototype, we'll just generate a new set of random data.
     setReportData(generateAnalyticsData()["Mall of Metaphor"]);
   }
+
+  const totalAudience = reportData?.audienceBreakdown.reduce((acc, curr) => acc + curr.count, 0) || 0;
 
   return (
     <div className="space-y-6">
@@ -163,6 +167,38 @@ export default function ReportsPage() {
       {reportData && (
         <div className="space-y-6 pt-6">
             <h2 className="text-2xl font-bold font-headline text-primary">Report for: {productName}</h2>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center"><Users className="mr-2"/>Audience Details</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="border rounded-md">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Age Group</TableHead>
+                                    <TableHead>Gender</TableHead>
+                                    <TableHead className="text-right">Viewer Count</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {reportData.audienceBreakdown.map((row, i) => (
+                                    <TableRow key={i}>
+                                        <TableCell>{row.ageGroup}</TableCell>
+                                        <TableCell>{row.gender}</TableCell>
+                                        <TableCell className="text-right">{row.count}</TableCell>
+                                    </TableRow>
+                                ))}
+                                <TableRow className="font-bold bg-muted/50">
+                                    <TableCell colSpan={2}>Total Viewers</TableCell>
+                                    <TableCell className="text-right">{totalAudience}</TableCell>
+                                </TableRow>
+                            </TableBody>
+                        </Table>
+                    </div>
+                </CardContent>
+            </Card>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <Card>
                     <CardHeader>
