@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BarChart3, Clock, MapPin, Settings, Smile, Users, LineChart } from "lucide-react";
+import { BarChart3, Clock, MapPin, Settings, Smile, Users, LineChart, VideoIcon } from "lucide-react";
 import VideoPlayer from "./video-player";
 import DemographicsSimulator from "./demographics-simulator";
 import DwellTimeChart from "./dwell-time-chart";
@@ -27,6 +27,7 @@ import SentimentChart from "./sentiment-chart";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import EngagementTrendChart from "./engagement-trend-chart";
+import VideoPerformanceChart from "./video-performance-chart";
 
 type AnalyticsData = (typeof analyticsData)[keyof typeof analyticsData];
 
@@ -108,16 +109,16 @@ export default function DashboardClient() {
       <div className="flex-grow p-4 md:p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 flex flex-col gap-6">
           <VideoPlayer video={currentVideo} audience={currentAudience} />
-          <Card>
+           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline">
-                    Engagement Trend
+                    Video Performance
                 </CardTitle>
-                <LineChart className="w-5 h-5 text-muted-foreground" />
+                <VideoIcon className="w-5 h-5 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">Audience count by age group over the last hour.</p>
-                <EngagementTrendChart data={currentAnalytics.engagementTrend} />
+                <p className="text-sm text-muted-foreground mb-4">Audience count by age group for each video.</p>
+                <VideoPerformanceChart data={currentAnalytics.videoPerformance} />
             </CardContent>
           </Card>
           <DemographicsSimulator onDetect={setCurrentAudience} />
@@ -158,6 +159,18 @@ export default function DashboardClient() {
             <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">Sentiment distribution for the current location.</p>
                 <SentimentChart data={currentAnalytics.sentiment} />
+            </CardContent>
+          </Card>
+             <Card>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardTitle className="text-lg font-headline">
+                    Engagement Trend
+                </CardTitle>
+                <LineChart className="w-5 h-5 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">Audience count by age group over the last hour.</p>
+                <EngagementTrendChart data={currentAnalytics.engagementTrend} />
             </CardContent>
           </Card>
         </div>

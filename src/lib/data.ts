@@ -1,3 +1,4 @@
+
 export const locations = [
   "Mall of Metaphor",
   "Downtown Data District",
@@ -101,6 +102,17 @@ const generateEngagementData = () => {
     return data;
 }
 
+const generateVideoPerformanceData = () => {
+    return videoData.map(video => ({
+        name: video.productName.split(' ')[0],
+        "18-24": Math.floor(Math.random() * 50) + 10,
+        "25-34": Math.floor(Math.random() * 80) + 20,
+        "35-54": Math.floor(Math.random() * 60) + 15,
+        "55+": Math.floor(Math.random() * 40) + 5,
+    }));
+}
+
+
 export const analyticsData = {
   "Mall of Metaphor": {
     dwellTime: [
@@ -119,6 +131,7 @@ export const analyticsData = {
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
     ],
     engagementTrend: generateEngagementData(),
+    videoPerformance: generateVideoPerformanceData(),
   },
   "Downtown Data District": {
     dwellTime: [
@@ -137,6 +150,7 @@ export const analyticsData = {
         { name: 'Negative', value: 10, fill: 'hsl(var(--chart-1))' },
     ],
     engagementTrend: generateEngagementData(),
+    videoPerformance: generateVideoPerformanceData(),
   },
   "Airport A/B Testing": {
     dwellTime: [
@@ -155,5 +169,6 @@ export const analyticsData = {
         { name: 'Negative', value: 25, fill: 'hsl(var(--chart-1))' },
     ],
     engagementTrend: generateEngagementData(),
+    videoPerformance: generateVideoPerformanceData(),
   },
 };
