@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
-import { BarChart3, Clock, Home, LineChart, Smile, Users, VideoIcon } from "lucide-react";
+import { BarChart3, Clock, FileText, Home, Smile, Users, VideoIcon } from "lucide-react";
 import Link from "next/link";
 
 
@@ -90,6 +90,14 @@ export default function RootLayout({
                             <Link href="/video-performance">
                                 <VideoIcon />
                                 <span>Video Performance</span>
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton asChild>
+                            <Link href="/reports">
+                                <FileText />
+                                <span>Reports</span>
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
