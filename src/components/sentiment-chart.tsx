@@ -65,7 +65,7 @@ const chartConfig = {
   },
 };
 
-const CustomTick = ({ y, payload }: any) => {
+const CustomTick = ({ x, y, payload }: any) => {
   const sentiment = payload.value;
   const config = chartConfig[sentiment as keyof typeof chartConfig];
   const Icon = config?.icon;
@@ -73,7 +73,7 @@ const CustomTick = ({ y, payload }: any) => {
 
   if (Icon) {
     return (
-      <g transform={`translate(-30,${y - 12})`}>
+      <g transform={`translate(${x - 28},${y - 12})`}>
         <Icon className="w-6 h-6" style={{ color }} />
       </g>
     );
@@ -95,6 +95,7 @@ export default function SentimentChart({ data }: SentimentChartProps) {
             axisLine={false}
             tick={<CustomTick />}
             tickMargin={10}
+            width={40}
           />
           <XAxis dataKey="value" type="number" hide />
           <Tooltip
