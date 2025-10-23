@@ -113,7 +113,7 @@ const generateVideoPerformanceData = () => {
 }
 
 
-export const analyticsData = {
+export const generateAnalyticsData = () => ({
   "Mall of Metaphor": {
     dwellTime: [
       { age: "18-24", Male: 35, Female: 42 },
@@ -171,4 +171,4 @@ export const analyticsData = {
     engagementTrend: generateEngagementData(),
     videoPerformance: generateVideoPerformanceData(),
   },
-};
+});
