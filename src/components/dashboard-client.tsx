@@ -18,12 +18,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BarChart3, Clock, MapPin, Smile, Users } from "lucide-react";
+import { BarChart3, Clock, MapPin, Settings, Smile, Users } from "lucide-react";
 import VideoPlayer from "./video-player";
 import DemographicsSimulator from "./demographics-simulator";
 import DwellTimeChart from "./dwell-time-chart";
 import DemographicsChart from "./demographics-chart";
 import SentimentAnalyzer from "./sentiment-analyzer";
+import { Button } from "./ui/button";
+import Link from "next/link";
 
 type AnalyticsData = (typeof analyticsData)[keyof typeof analyticsData];
 
@@ -77,20 +79,28 @@ export default function DashboardClient() {
             Audience Insights Signage
           </h1>
         </div>
-        <div className="w-64">
-          <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-            <SelectTrigger className="font-semibold">
-              <MapPin className="mr-2" />
-              <SelectValue placeholder="Select Location" />
-            </SelectTrigger>
-            <SelectContent>
-              {locations.map((loc) => (
-                <SelectItem key={loc} value={loc}>
-                  {loc}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex items-center gap-4">
+          <div className="w-64">
+            <Select value={selectedLocation} onValueChange={setSelectedLocation}>
+              <SelectTrigger className="font-semibold">
+                <MapPin className="mr-2" />
+                <SelectValue placeholder="Select Location" />
+              </SelectTrigger>
+              <SelectContent>
+                {locations.map((loc) => (
+                  <SelectItem key={loc} value={loc}>
+                    {loc}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/settings">
+              <Settings />
+              <span className="sr-only">Settings</span>
+            </Link>
+          </Button>
         </div>
       </header>
 
