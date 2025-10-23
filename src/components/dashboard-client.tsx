@@ -20,7 +20,6 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Settings, LineChart } from "lucide-react";
 import VideoPlayer from "./video-player";
-import DemographicsSimulator from "./demographics-simulator";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import EngagementTrendChart from "./engagement-trend-chart";
@@ -111,12 +110,11 @@ export default function DashboardClient() {
         </div>
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 flex flex-col gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="lg:col-span-1 flex flex-col gap-6">
           <VideoPlayer video={currentVideo} audience={currentAudience} />
-          <DemographicsSimulator onDetect={setCurrentAudience} />
         </div>
-        <div className="lg:col-span-2 flex flex-col gap-6">
+        <div className="lg:col-span-1 flex flex-col gap-6">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-headline">

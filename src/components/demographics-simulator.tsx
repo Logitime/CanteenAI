@@ -1,3 +1,4 @@
+
 "use client";
 
 import { audiences, type Audience } from "@/lib/data";
@@ -6,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users } from "lucide-react";
 
 interface DemographicsSimulatorProps {
-  onDetect: (audience: Audience) => void;
+  onDetect: (audience: Audience | null) => void;
 }
 
 export default function DemographicsSimulator({
@@ -21,7 +22,7 @@ export default function DemographicsSimulator({
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground mb-4">
-          Click a button to simulate detecting a person from an audience group.
+          Click a button to simulate detecting a person from an audience group. Click again to clear.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {audiences.map((audience) => (
@@ -33,6 +34,12 @@ export default function DemographicsSimulator({
               {audience.label}
             </Button>
           ))}
+            <Button
+              variant="secondary"
+              onClick={() => onDetect(null)}
+            >
+              Clear Detection
+            </Button>
         </div>
       </CardContent>
     </Card>
